@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор матриц с решением</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./script.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Калькулятор матриц</h1><button id="clear">Очистить всё</button></header>
+  <p>Начните с верхней левой ячейки. Заполните прямоугольник без пропусков, включая нули. Размер определится автоматически. Для дробей подойдут точка и запятая.</p>
+  <div class="pair">
+    <section><h2>Матрица A</h2><div id="a" class="grid"></div></section>
+    <section><h2>Матрица B</h2><div id="b" class="grid"></div></section>
+  </div>
+  <section class="controls">
+    <div class="row">
+      <button data-op="add">A + B</button><button data-op="multiply">A × B</button>
+      <button data-op="det">Определитель A</button><button data-op="transpose">Транспонировать A</button>
+    </div>
+    <div class="row">
+      <label>Число k <input id="k" maxlength="32" inputmode="decimal"></label>
+      <button data-op="scale">A × k</button>
+    </div>
+    <div class="row">
+      <label>Строка i <input id="i" type="number" min="1" max="6" value="1"></label>
+      <label>Столбец j <input id="j" type="number" min="1" max="6" value="1"></label>
+      <button data-op="minor">Минор M<sub>ij</sub></button>
+      <button data-op="cofactor">Алгебраическое дополнение A<sub>ij</sub></button>
+    </div>
+  </section>
+  <section>
+    <h2 id="heading">Результат</h2>
+    <div role="alert" id="error"></div>
+    <div id="result" aria-live="polite"></div>
+    <details hidden><summary>Посмотреть решение</summary><pre id="steps"></pre></details>
+  </section>
+</main>
+</body>
+</html>

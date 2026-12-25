@@ -1,0 +1,9 @@
+{
+  "name": "matrix-calculator",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/math.test.cjs",
+    "test:e2e": "node --test tests/browser.test.cjs"
+  },
+  "devDependencies": { "playwright-core": "1.66.1" }
+}
