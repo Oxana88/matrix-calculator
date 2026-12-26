@@ -21,7 +21,34 @@ button:hover,button:focus-visible { background:#a93c1b; color:white }
 .row + .row { margin-top:12px; padding-top:12px; border-top:1px solid #edeae8 }
 #error { color:#a11823 }
 #result { overflow:auto; font:600 19px monospace }
-table { border-inline:2px solid #b9471c; border-radius:10px }
+/* Round brackets for input grids and matrix results only. */
+.grid, #result table {
+  position: relative;
+  padding: 10px 19px;
+}
+.grid::before, .grid::after,
+#result table::before, #result table::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 12px;
+  border: 2px solid #343449;
+  pointer-events: none;
+}
+.grid::before, #result table::before {
+  left: 0;
+  border-right: 0;
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
+}
+.grid::after, #result table::after {
+  right: 0;
+  border-left: 0;
+  border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+}
+@media (max-width: 480px) {
+  .grid { padding: 8px 13px }
+  .grid::before, .grid::after { width: 7px }
+}
 td { text-align:right; padding:5px 10px }
 summary { color:#973716; cursor:pointer; margin-top:14px; font-weight:600 }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65 }
